@@ -1485,6 +1485,7 @@
     j.textContent=JSON.stringify({"@context":"https://schema.org","@type":"WebSite","name":"CORDAL GAMING","alternateName":"Cordal Series Games","url":u,"inLanguage":["fa","en"],"description":"مرجع معرفی بازی‌های PC، مشخصات سیستم مورد نیاز، تریلر و بررسی FPS"});
     document.head.appendChild(j);}catch(e){}})();
   </script>
+<script type="application/json" id="cg-baked">{}</script>
 </head>
 <body>
 
@@ -5780,8 +5781,9 @@ Silent Hill 2 (Remake)|p
     function steamImgs(appid, kind) {
       const hosts = ["cdn.cloudflare.steamstatic.com", "cdn.akamai.steamstatic.com", "shared.fastly.steamstatic.com", "steamcdn-a.akamaihd.net"];
       const list = [];
+      const bk = cgBaked(appid); if (bk && bk.header) list.push(bk.header);
       if (kind === "hero") hosts.slice(0, 2).forEach(h => list.push("https://" + h + "/steam/apps/" + appid + "/library_hero.jpg"));
-      hosts.forEach(h => list.push("https://" + h + "/steam/apps/" + appid + "/header.jpg"));
+      ["header.jpg", "capsule_616x353.jpg", "library_600x900.jpg", "capsule_467x181.jpg"].forEach(f => hosts.forEach(h => list.push("https://" + h + "/steam/apps/" + appid + "/" + f)));
       return list;
     }
     function imgTag(appid, kind, cls, poster) {
@@ -6209,7 +6211,7 @@ Silent Hill 2 (Remake)|p
       initTrailers();
       document.querySelectorAll("#gameView .gallery").forEach(gal => {
         galleryFallback(gal);
-        steamData(gal.getAttribute("data-appid")).then(d => { heroRescue(d); if (d.shots.length) { gal._real = d.shots; mountGallery(gal, d.shots.concat(gal._cdn || [])); } }).catch(() => {});
+        steamData(gal.getAttribute("data-appid")).then(d => { heroRescue(d); if (d.shots.length) { gal._real = d.shots; mountGallery(gal, d.shots); } }).catch(() => {});
       });
       decorateBackgrounds(document.getElementById("gameView"));
       const act = document.querySelector("#gameView .game-hero .game-actions");
@@ -6347,8 +6349,14 @@ Silent Hill 2 (Remake)|p
     }
 
     /* ================= Steam data (trailers + screenshots + background) ================= */
+    function cgBaked(appid) {
+      if (!window.__cgb) { try { window.__cgb = JSON.parse(document.getElementById("cg-baked").textContent) || {}; } catch (e) { window.__cgb = {}; } }
+      return window.__cgb[appid] || null;
+    }
     const SD_P = {};
     function steamData(appid) {
+      const bk = cgBaked(appid);
+      if (bk && bk.shots && bk.shots.length) return Promise.resolve({ movies: bk.movies || [], shots: bk.shots, bg: "", header: bk.header || "" });
       if (SD_P[appid]) return SD_P[appid];
       const key = "cg_sd2_" + appid;
       try { const c = sessionStorage.getItem(key); if (c) return (SD_P[appid] = Promise.resolve(JSON.parse(c))); } catch (e) {}
@@ -6410,7 +6418,7 @@ Silent Hill 2 (Remake)|p
       el._fb = true;
       const appid = el.getAttribute("data-appid"), sec = el.closest(".game-section");
       const hosts = ["cdn.cloudflare.steamstatic.com", "cdn.akamai.steamstatic.com", "shared.fastly.steamstatic.com", "steamcdn-a.akamaihd.net"];
-      const files = ["library_hero.jpg", "page_bg_generated_v6b.jpg", "capsule_616x353.jpg", "header.jpg", "library_600x900.jpg", "capsule_467x181.jpg"];
+      const files = ["library_hero.jpg"];
       const load = f => new Promise(res => {
         let i = 0;
         (function next() {
