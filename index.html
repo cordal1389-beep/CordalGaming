@@ -6840,9 +6840,9 @@ Silent Hill 2 (Remake)|p
       fetch(SUPPORT_ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({
         name: document.getElementById("supName").value.trim(), contact: document.getElementById("supContact").value.trim(),
         category: cats[+document.getElementById("supCat").value], message: text, page: location.href, lang: currentLang, hp: document.getElementById("supHp").value }) })
-        .then(r => r.json().catch(() => ({})).then(j => ({ ok: r.ok && j.ok !== false, j })))
-        .then(x => { if (!x.ok) throw new Error(); supLast = Date.now(); document.getElementById("supText").value = ""; document.getElementById("supCount").textContent = "0 / 1500"; set(fa ? "✅ پیامت ارسال شد. ممنون!" : "✅ Message sent. Thank you!", "ok"); })
-        .catch(() => set(fa ? "❌ ارسال نشد. کمی بعد دوباره امتحان کن." : "❌ Could not send. Please try again later.", "err"))
+        .then(r => r.json().catch(() => ({})).then(j => ({ ok: r.ok && j.ok !== false, j, st: r.status })))
+        .then(x => { if (!x.ok) { const er = new Error(); er.detail = (x.j && (x.j.detail || x.j.error)) || ("HTTP " + x.st); throw er; } supLast = Date.now(); document.getElementById("supText").value = ""; document.getElementById("supCount").textContent = "0 / 1500"; set(fa ? "✅ پیامت ارسال شد. ممنون!" : "✅ Message sent. Thank you!", "ok"); })
+        .catch(er => set((fa ? "❌ ارسال نشد. کمی بعد دوباره امتحان کن." : "❌ Could not send. Please try again later.") + " [" + ((er && er.detail) || "network/CORS") + "]", "err"))
         .then(() => { btn.disabled = false; });
     }
 
