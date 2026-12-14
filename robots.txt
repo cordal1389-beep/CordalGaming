@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://cordal1389-beep.github.io/CordalGaming/sitemap.xml
