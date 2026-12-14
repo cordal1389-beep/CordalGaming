@@ -1486,8 +1486,26 @@
     document.head.appendChild(j);}catch(e){}})();
   </script>
 <script type="application/json" id="cg-baked">{}</script>
+<link rel="preconnect" href="https://cdn.akamai.steamstatic.com" crossorigin>
+<link rel="dns-prefetch" href="https://shared.fastly.steamstatic.com">
+<style id="cg-extra">
+.skip-link{position:absolute;inset-inline-start:.5rem;top:-4rem;z-index:99999;background:#00ff66;color:#031208;padding:.5rem .9rem;border-radius:10px;font-weight:700;text-decoration:none;transition:top .15s}.skip-link:focus{top:.5rem}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--green-neon);outline-offset:2px;border-radius:6px}
+@keyframes cgFade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+#gameView,#home .archive-card,.chk-picks a{animation:cgFade .35s ease both}
+.archive-card,.chk-picks a{transition:transform .18s ease,box-shadow .18s ease}.archive-card:hover{transform:translateY(-3px)}
+.chk-picks{margin:.8rem 0}.chk-picks h4{margin-bottom:.5rem}.chk-picks .pk{display:flex;flex-wrap:wrap;gap:.5rem}
+.chk-picks a{display:inline-flex;gap:.4rem;align-items:center;padding:.4rem .8rem;border:1px solid var(--border-strong);border-radius:999px;color:var(--text-main);text-decoration:none;background:rgba(var(--acc),.07);font-size:.85rem}.chk-picks a small{color:var(--green-neon);font-weight:700}
+#cgInstall{position:fixed;inset-inline-start:1rem;bottom:1rem;z-index:9998;display:none;gap:.4rem;align-items:center;padding:.6rem 1rem;border:0;border-radius:999px;background:var(--green-neon);color:#031208;font:inherit;font-weight:800;cursor:pointer;box-shadow:0 6px 24px rgba(0,0,0,.4)}#cgInstall.show{display:inline-flex}
+.cg-seo-links{text-align:center;padding:.8rem 1rem;font-size:.85rem}.cg-seo-links a{color:var(--green-neon);margin:0 .6rem}
+html[data-mode="ocean"]{--bg-body:#030a12;--bg-surface:#08131f;--bg-card:#0b1a2a;--bg-card-hover:#10243a;--bg-input:#050d16;--text-main:#eaf6ff;--text-muted:#8fb4cf;--text-dim:#5f87a3;--green-neon:#38bdf8;--acc:56,189,248;--acc2:14,116,214;--green-emerald:#0ea5e9}
+html[data-mode="royal"]{--bg-body:#0a0612;--bg-surface:#110a1d;--bg-card:#170e29;--bg-card-hover:#1f1438;--bg-input:#0c0716;--text-main:#f5efff;--text-muted:#b3a0d1;--text-dim:#8470a8;--green-neon:#c084fc;--acc:192,132,252;--acc2:124,58,237;--green-emerald:#a855f7}
+html[data-mode="sunset"]{--bg-body:#120704;--bg-surface:#1c0e08;--bg-card:#26130b;--bg-card-hover:#331a0f;--bg-input:#0e0603;--text-main:#fff3ec;--text-muted:#d4a590;--text-dim:#a87762;--green-neon:#fb923c;--acc:251,146,60;--acc2:239,68,68;--green-emerald:#f97316}
+@media (prefers-reduced-motion:reduce){#gameView,#home .archive-card,.chk-picks a{animation:none!important}.archive-card:hover{transform:none}}
+</style>
 </head>
 <body>
+  <a class="skip-link" href="#home">پرش به محتوا / Skip to content</a>
 
   <!-- Top Status Strip -->
   <div class="top-bar">
@@ -1526,13 +1544,16 @@
       <div class="mode-switch" role="group" aria-label="Theme">
         <button type="button" class="mode-btn active" data-mode="default" onclick="setMode('default')" title="Default">🎨<span> Default</span></button>
         <button type="button" class="mode-btn" data-mode="dark" onclick="setMode('dark')" title="Dark">🌙<span> Dark</span></button>
-        <button type="button" class="mode-btn" data-mode="light" onclick="setMode('light')" title="Light">☀️<span> Light</span></button>
+        <button type="button" class="mode-btn" data-mode="light" onclick="setMode('light')" title="Light" aria-label="Light">☀️<span> Light</span></button>
+        <button type="button" class="mode-btn" data-mode="ocean" onclick="setMode('ocean')" title="Ocean" aria-label="Ocean">🌊<span> Ocean</span></button>
+        <button type="button" class="mode-btn" data-mode="royal" onclick="setMode('royal')" title="Royal" aria-label="Royal">💜<span> Royal</span></button>
+        <button type="button" class="mode-btn" data-mode="sunset" onclick="setMode('sunset')" title="Sunset" aria-label="Sunset">🌅<span> Sunset</span></button>
       </div>
     </div>
   </nav>
 
   <noscript><p style="padding:1rem;text-align:center">Cordal Gaming — برای مشاهده‌ی آرشیو بازی‌ها، تریلرها و بررسی سیستم، جاوااسکریپت را فعال کنید.</p></noscript>
-  <div class="wrapper" id="home">
+  <div class="wrapper" id="home" role="main" tabindex="-1">
     <div id="gameView" style="display:none"></div>
 
     <!-- Home Page Introduction Hero -->
@@ -1655,6 +1676,7 @@
   <footer>
     <a class="foot-sup" href="#/support" data-i18n="tab_support">💬 پشتیبانی</a>
     <span data-i18n="footer_text">CORDAL GAMING • Cordal Series Games — کلیه حقوق مادی و معنوی متعلق به یه بیکار (Cordal) می‌باشد 🙏🏻</span>
+  <nav class="cg-seo-links" aria-label="Site links"><a href="games/">همه‌ی بازی‌ها</a><a href="games/en/">Games (English)</a><a href="faq.html">سوالات متداول</a></nav>
   </footer>
 
   <!-- ===== DATA (edit here; code lives in the script below) ===== -->
@@ -6699,12 +6721,19 @@ Silent Hill 2 (Remake)|p
       document.getElementById("chkResult").innerHTML =
         '<div class="game-section chk-res"><h3>📊 ' + T.resTitle + "</h3>" +
         '<div class="chk-sys"><b>' + esc(SYS.gpu.label) + "</b> • " + esc(SYS.ram.label) + " • " + esc(SYS.win.label) + (SYS.cpu ? " • " + esc(SYS.cpu.label) : "") + " • " + T.resNames[SYS.res] + " • " + T.presets[SYS.q] + " • " + T.level + ": <b>" + tierOf(SYS.gpu.score) + "</b></div>" +
-        '<div class="chk-sums">' + sums + "</div>" +
+        '<div class="chk-sums">' + sums + "</div>" + cgPicks() +
         '<div class="chk-tools"><input type="search" id="chkSearch" placeholder="' + T.searchGame + '"><select id="chkGenre">' + genreOpts + '</select><select id="chkV">' + vOpts + '</select><select id="chkSort"><option value="hi">' + T.sortHi + '</option><option value="lo">' + T.sortLo + '</option><option value="new">' + T.sortNew + '</option><option value="old">' + T.sortOld + '</option><option value="name">' + T.sortName + "</option></select></div>" +
         '<div id="chkList" class="chk-list"></div><div id="chkFoot" class="chk-foot"></div></div>';
       ["chkSearch", "chkGenre", "chkV", "chkSort"].forEach(id => { const el = document.getElementById(id); el.addEventListener(id === "chkSearch" ? "input" : "change", () => { CHK.show = 40; drawList(); }); });
       drawList();
       if (!silent) document.getElementById("chkResult").scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+    function cgPicks() {
+      const fa = currentLang === "fa";
+      const ok = CHK.rows.filter(r => r.e.st === "ok" && r.e.fps >= 60).sort((a, b) => b.g.year - a.g.year || b.e.fps - a.e.fps).slice(0, 6);
+      if (!ok.length) return "";
+      return '<div class="chk-picks"><h4>🎯 ' + (fa ? "پیشنهاد برای سیستم تو (جدیدترین بازی‌هایی که روان اجرا می‌شن)" : "Picks for your PC (newest games that run smoothly)") + '</h4><div class="pk">' +
+        ok.map(r => '<a href="#/game/' + encodeURIComponent(r.g.id) + '">' + esc(r.g.name) + " <small>" + r.e.fps + " FPS</small></a>").join("") + "</div></div>";
     }
     function drawList() {
       const T = CK[currentLang], fa = currentLang === "fa";
@@ -6814,6 +6843,10 @@ Silent Hill 2 (Remake)|p
 
     /* ===== Support (Telegram bot through a Cloudflare Worker) ===== */
     const SUPPORT_ENDPOINT = "https://cordal.c50021580.workers.dev"; // <-- put your Worker URL here
+    // Backup relays (tried in order). Add a second URL here if workers.dev is blocked for some users.
+    const SUPPORT_ENDPOINTS = [SUPPORT_ENDPOINT];
+    const SUPPORT_TG = "";    // Telegram username WITHOUT @ (fallback button) e.g. "mychannel_support"
+    const SUPPORT_EMAIL = ""; // fallback email address
     let supLast = 0;
     function renderSupport() {
       showGame();
@@ -6845,17 +6878,34 @@ Silent Hill 2 (Remake)|p
       if (Date.now() - supLast < 30000) return set(fa ? "چند ثانیه صبر کن و دوباره امتحان کن." : "Please wait a few seconds and try again.", "err");
       if (SUPPORT_ENDPOINT.indexOf("YOUR-WORKER") > -1) return set(fa ? "پشتیبانی هنوز تنظیم نشده (آدرس Worker در فایل خالیه)." : "Support is not configured yet (Worker URL is empty).", "err");
       btn.disabled = true; set(fa ? "در حال ارسال..." : "Sending...");
-      fetch(SUPPORT_ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({
+      const payload = JSON.stringify({
         name: document.getElementById("supName").value.trim(), contact: document.getElementById("supContact").value.trim(),
-        category: cats[+document.getElementById("supCat").value], message: text, page: location.href, lang: currentLang, hp: document.getElementById("supHp").value }) })
-        .then(r => r.json().catch(() => ({})).then(j => ({ ok: r.ok && j.ok !== false, j, st: r.status })))
+        category: cats[+document.getElementById("supCat").value], message: text, page: location.href, lang: currentLang, hp: document.getElementById("supHp").value });
+      const tryOne = (i) => {
+        if (i >= SUPPORT_ENDPOINTS.length) return Promise.reject({ net: true });
+        const ac = new AbortController(), tm = setTimeout(() => ac.abort(), 12000);
+        return fetch(SUPPORT_ENDPOINTS[i], { method: "POST", headers: { "Content-Type": "application/json" }, body: payload, signal: ac.signal })
+          .then(r => { clearTimeout(tm); return r.json().catch(() => ({})).then(j => ({ ok: r.ok && j.ok !== false, j, st: r.status })); })
+          .catch(() => { clearTimeout(tm); return tryOne(i + 1); });
+      };
+      const fallback = () => {
+        set(fa ? "❌ اتصال به سرور پشتیبانی برقرار نشد (ممکنه اینترنتت این آدرس رو مسدود کرده باشه). با یکی از راه‌های زیر پیامت رو بفرست:" : "❌ Could not reach the support server (your network may block it). Send your message another way:", "err");
+        const row = document.createElement("div"); row.style.cssText = "display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.6rem";
+        const mk = (label, href, fn) => { const el = document.createElement(href ? "a" : "button"); el.className = "btn-act"; el.textContent = label; if (href) { el.href = href; el.target = "_blank"; el.rel = "noopener"; } else { el.type = "button"; el.onclick = fn; } row.appendChild(el); };
+        const full = (document.getElementById("supName").value ? document.getElementById("supName").value + ": " : "") + text;
+        if (SUPPORT_TG) mk(fa ? "✈️ ارسال در تلگرام" : "✈️ Send on Telegram", "https://t.me/" + SUPPORT_TG + "?text=" + encodeURIComponent(full));
+        if (SUPPORT_EMAIL) mk(fa ? "✉️ ارسال ایمیل" : "✉️ Send email", "mailto:" + SUPPORT_EMAIL + "?subject=" + encodeURIComponent("CORDAL GAMING support") + "&body=" + encodeURIComponent(full));
+        mk(fa ? "📋 کپی پیام" : "📋 Copy message", null, () => { try { navigator.clipboard.writeText(full).then(() => { msg.firstChild.textContent = fa ? "✅ پیام کپی شد." : "✅ Copied."; }); } catch (e) {} });
+        msg.appendChild(row);
+      };
+      tryOne(0)
         .then(x => { if (!x.ok) { const er = new Error(); er.detail = (x.j && (x.j.detail || x.j.error)) || ("HTTP " + x.st); throw er; } supLast = Date.now(); document.getElementById("supText").value = ""; document.getElementById("supCount").textContent = "0 / 1500"; set(fa ? "✅ پیامت ارسال شد. ممنون!" : "✅ Message sent. Thank you!", "ok"); })
-        .catch(er => set((fa ? "❌ ارسال نشد. کمی بعد دوباره امتحان کن." : "❌ Could not send. Please try again later.") + " [" + ((er && er.detail) || "network/CORS") + "]", "err"))
+        .catch(er => { if (er && er.net) fallback(); else set((fa ? "❌ ارسال نشد. کمی بعد دوباره امتحان کن." : "❌ Could not send. Please try again later.") + " [" + ((er && er.detail) || "error") + "]", "err"); })
         .then(() => { btn.disabled = false; });
     }
 
     /* ===== Theme mode: default / dark / light ===== */
-    const MODE_META = { default: "#04110a", dark: "#0b0b0c", light: "#f3f6f4" };
+    const MODE_META = { default: "#04110a", dark: "#0b0b0c", light: "#f3f6f4", ocean: "#030a12", royal: "#0a0612", sunset: "#120704" };
     let MODE = "default";
     try { const m = localStorage.getItem("cg_mode"); if (MODE_META[m]) MODE = m; } catch (e) {}
     function syncModeUI() {
@@ -6938,6 +6988,15 @@ if("serviceWorker" in navigator&&location.protocol==="https:"){window.addEventLi
   window.addEventListener("hashchange",hit);
   if(document.readyState==="complete")hit();else window.addEventListener("load",hit);
 }catch(e){}})();
+</script>
+<button type="button" id="cgInstall" aria-label="Install app">📲 <span id="cgInstallT">نصب اپ</span></button>
+<script>
+(function(){var dp=null,b=document.getElementById("cgInstall");if(!b)return;
+  function t(){var fa=(document.documentElement.lang||"fa").indexOf("fa")===0;document.getElementById("cgInstallT").textContent=fa?"نصب اپ":"Install app"}
+  window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();dp=e;t();b.classList.add("show")});
+  b.addEventListener("click",function(){if(!dp)return;dp.prompt();dp.userChoice.then(function(){dp=null;b.classList.remove("show")})});
+  window.addEventListener("appinstalled",function(){b.classList.remove("show")});
+})();
 </script>
 </body>
 </html>
