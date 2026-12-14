@@ -6821,7 +6821,7 @@ Silent Hill 2 (Remake)|p
         '<div><label for="supCat">' + (fa ? "موضوع" : "Topic") + '</label><select id="supCat">' + cats.map((c, i) => '<option value="' + i + '">' + c + "</option>").join("") + "</select></div>" +
         '<div><label for="supText">' + (fa ? "پیام" : "Message") + '</label><textarea id="supText" maxlength="1500"></textarea><div class="sup-count" id="supCount">0 / 1500</div></div>' +
         '<input class="sup-hp" id="supHp" tabindex="-1" autocomplete="off" aria-hidden="true">' +
-        '<div class="sup-msg" id="supMsg"></div><button type="button" class="btn-act primary" id="supSend">' + (fa ? "📨 ارسال پیام" : "📨 Send message") + "</button></div></div></div>";
+        '<div class="sup-count" style="text-align:start;line-height:1.8">' + (fa ? "با ارسال پیام، آدرس IP و کشور شما برای جلوگیری از اسپم و سوءاستفاده ثبت می‌شود." : "By sending a message, your IP address and country are recorded to prevent spam and abuse.") + '</div><div class="sup-msg" id="supMsg"></div><button type="button" class="btn-act primary" id="supSend">' + (fa ? "📨 ارسال پیام" : "📨 Send message") + "</button></div></div></div>";
       const txt = document.getElementById("supText");
       txt.addEventListener("input", () => { document.getElementById("supCount").textContent = txt.value.length + " / 1500"; });
       document.getElementById("supSend").onclick = () => sendSupport(cats);
