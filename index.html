@@ -6923,5 +6923,21 @@ Silent Hill 2 (Remake)|p
 <script>
 if("serviceWorker" in navigator&&location.protocol==="https:"){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});}
 </script>
+<script>
+(function(){try{
+  if(localStorage.getItem("cg-owner"))return;
+  var E="https://cordal.c50021580.workers.dev/hit",last="";
+  function hit(){
+    var p=(location.hash||"").replace(/^#/,"").split("?")[0]||"/";
+    if(p===last)return;last=p;
+    var first=!sessionStorage.getItem("cg-s");sessionStorage.setItem("cg-s","1");
+    var b=JSON.stringify({p:p,r:first?document.referrer:"",l:document.documentElement.lang||""});
+    if(navigator.sendBeacon&&navigator.sendBeacon(E,new Blob([b],{type:"text/plain"})))return;
+    fetch(E,{method:"POST",body:b,keepalive:true,headers:{"Content-Type":"text/plain"}}).catch(function(){});
+  }
+  window.addEventListener("hashchange",hit);
+  if(document.readyState==="complete")hit();else window.addEventListener("load",hit);
+}catch(e){}})();
+</script>
 </body>
 </html>

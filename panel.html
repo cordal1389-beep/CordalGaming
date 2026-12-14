@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>پنل آمار | CORDAL GAMING</title>
+<style>
+*{box-sizing:border-box}html{overflow-x:clip}
+body{margin:0;background:#04110a;color:#e6f2ea;font-family:Vazirmatn,Tahoma,system-ui,sans-serif;line-height:1.7}
+.w{max-width:1000px;margin:0 auto;padding:1rem}
+h1{font-size:1.3rem;margin:.4rem 0}h2{font-size:1rem;margin:0 0 .6rem;color:#2dffb0}
+.card{background:#0a1a12;border:1px solid rgba(45,255,176,.18);border-radius:14px;padding:.9rem 1rem;margin:.8rem 0}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.6rem}
+.k{background:#0a1a12;border:1px solid rgba(45,255,176,.18);border-radius:14px;padding:.7rem .9rem}
+.k b{display:block;font-size:1.5rem;color:#2dffb0}.k span{color:#9ab7a6;font-size:.82rem}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:.8rem}
+input,button,select{font:inherit;padding:.55rem .8rem;border-radius:10px;border:1px solid rgba(45,255,176,.35);background:#06130c;color:#e6f2ea}
+button{background:#2dffb0;color:#031208;font-weight:700;cursor:pointer;border:0}
+.bar{display:flex;align-items:center;gap:.5rem;margin:.25rem 0;font-size:.85rem}
+.bar .n{flex:0 0 42%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;direction:ltr;text-align:start}
+.bar .t{flex:1;background:rgba(45,255,176,.08);border-radius:6px;height:14px;overflow:hidden}
+.bar .t i{display:block;height:100%;background:linear-gradient(90deg,#2dffb0,#1b9a68)}
+.bar .c{flex:0 0 3.2rem;text-align:end;color:#9ab7a6}
+.top{display:flex;justify-content:space-between;align-items:center;gap:.6rem;flex-wrap:wrap}
+svg{width:100%;height:auto;display:block}.m{color:#9ab7a6;font-size:.8rem}
+#err{color:#ff7a7a}
+</style>
+</head>
+<body><div class="w">
+<div id="login" class="card" style="max-width:380px;margin:3rem auto">
+  <h1>🔒 پنل آمار</h1>
+  <p class="m">رمز مدیر را وارد کنید.</p>
+  <input id="key" type="password" placeholder="ADMIN_KEY" style="width:100%;margin-bottom:.6rem" autocomplete="current-password">
+  <button id="go" style="width:100%">ورود</button>
+  <p id="err"></p>
+</div>
+<div id="app" hidden>
+  <div class="top"><h1>📊 آمار CORDAL GAMING</h1>
+    <div><select id="days"><option value="7">۷ روز</option><option value="30" selected>۳۰ روز</option><option value="90">۹۰ روز</option></select>
+    <button id="ref">به‌روزرسانی</button> <button id="out" style="background:#06130c;color:#e6f2ea;border:1px solid rgba(45,255,176,.35)">خروج</button></div></div>
+  <div class="row" id="kpi"></div>
+  <div class="card"><h2>بازدید روزانه</h2><div id="daily"></div><p class="m">ستون‌ها: تعداد بازدید • ساعت‌ها و روزها به وقت ایران</p></div>
+  <div class="cols">
+    <div class="card"><h2>پربازدیدترین صفحه‌ها</h2><div id="paths"></div></div>
+    <div class="card"><h2>کشورها</h2><div id="countries"></div></div>
+    <div class="card"><h2>منبع ورود (ارجاع‌دهنده)</h2><div id="refs"></div></div>
+    <div class="card"><h2>نوع دستگاه</h2><div id="devices"></div></div>
+    <div class="card"><h2>زبان</h2><div id="langs"></div></div>
+    <div class="card"><h2>ساعت‌های پربازدید</h2><div id="hours"></div></div>
+  </div>
+  <p class="m">«بازدیدکننده یکتا» از روی هش IP و مرورگر شمرده می‌شود و IP ذخیره نمی‌شود. بازدیدهای خود شما از همین مرورگر شمرده نمی‌شوند.</p>
+</div>
+</div>
+<script>
+var API="https://cordal.c50021580.workers.dev/stats";
+var KEY=sessionStorage.getItem("cgk")||"";
+var NAMES={mobile:"موبایل",desktop:"کامپیوتر",tablet:"تبلت","":"مستقیم / نامشخص","-":"نامشخص"};
+function $(i){return document.getElementById(i)}
+function fa(n){return Number(n||0).toLocaleString("fa-IR")}
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function jd(day,o){return new Intl.DateTimeFormat("fa-IR-u-ca-persian",Object.assign({timeZone:"UTC"},o)).format(new Date(day+"T12:00:00Z"))}
+function kpi(l,o){var d=el("div","k");d.appendChild(el("b",0,fa(o.v)));d.appendChild(el("span",0,l+" • "+fa(o.u)+" یکتا"));return d}
+function list(id,rows,map){var b=$(id);b.textContent="";if(!rows||!rows.length){b.appendChild(el("p","m","هنوز داده‌ای نیست"));return}
+  var mx=Math.max.apply(null,rows.map(function(r){return r.c}));
+  rows.forEach(function(r){var n=map?map(r.k):(r.k===""||r.k==null?"—":String(r.k));var d=el("div","bar");
+    var a=el("span","n",n);a.title=n;var t=el("span","t"),i=el("i");i.style.width=(r.c/mx*100)+"%";t.appendChild(i);
+    d.appendChild(a);d.appendChild(t);d.appendChild(el("span","c",fa(r.c)));b.appendChild(d)})}
+function chart(id,data,label,w){var b=$(id);b.textContent="";var NS="http://www.w3.org/2000/svg",n=data.length,bw=w||16,H=150,mx=Math.max(1,Math.max.apply(null,data.map(function(d){return d.v})));
+  var s=document.createElementNS(NS,"svg");s.setAttribute("viewBox","0 0 "+(n*bw)+" "+(H+22));
+  data.forEach(function(d,i){var h=Math.round(d.v/mx*H);var r=document.createElementNS(NS,"rect");
+    r.setAttribute("x",i*bw+2);r.setAttribute("y",H-h);r.setAttribute("width",bw-4);r.setAttribute("height",Math.max(h,1));r.setAttribute("rx",2);r.setAttribute("fill","#2dffb0");r.setAttribute("opacity",d.v?"1":".25");
+    var t=document.createElementNS(NS,"title");t.textContent=label(d)+": "+fa(d.v);r.appendChild(t);s.appendChild(r)});
+  [0,Math.floor((n-1)/2),n-1].forEach(function(i,k){var t=document.createElementNS(NS,"text");t.textContent=data[i].l;t.setAttribute("x",k==0?(i*bw+bw/2):k==2?(i*bw+bw/2):(i*bw+bw/2));t.setAttribute("y",H+16);t.setAttribute("fill","#9ab7a6");t.setAttribute("font-size","9");t.setAttribute("text-anchor",k==0?"start":k==2?"end":"middle");s.appendChild(t)});
+  b.appendChild(s)}
+function load(){
+  fetch(API+"?days="+$("days").value,{headers:{"X-Key":KEY}}).then(function(r){
+    if(r.status===401){sessionStorage.removeItem("cgk");KEY="";$("app").hidden=true;$("login").hidden=false;$("err").textContent="رمز اشتباه است.";throw 0}
+    return r.json()}).then(function(j){
+    if(!j.ok){$("err").textContent="خطا: "+(j.error||"");$("login").hidden=false;$("app").hidden=true;return}
+    $("login").hidden=true;$("app").hidden=false;try{localStorage.setItem("cg-owner","1")}catch(e){}
+    var k=$("kpi");k.textContent="";
+    k.appendChild(kpi("امروز",j.totals.today));k.appendChild(kpi("۷ روز اخیر",j.totals.d7));k.appendChild(kpi("۳۰ روز اخیر",j.totals.d30));k.appendChild(kpi("کل",j.totals.all));
+    var o=el("div","k");o.appendChild(el("b",0,fa(j.online)));o.appendChild(el("span",0,"آنلاین (۵ دقیقه اخیر)"));k.appendChild(o);
+    chart("daily",j.daily.map(function(d){return{v:d.v,l:jd(d.day,{month:"short",day:"numeric"}),d:d.day}}),function(d){return jd(d.d,{weekday:"long",month:"long",day:"numeric"})},j.days>45?9:16);
+    list("paths",j.paths);list("countries",j.countries);list("refs",j.refs,function(k){return k||"مستقیم / نامشخص"});
+    list("devices",j.devices,function(k){return NAMES[k]||k});list("langs",j.langs);
+    var h=[];for(var i=0;i<24;i++)h.push({v:0,l:String(i)});(j.hours||[]).forEach(function(x){if(h[x.k])h[x.k].v=x.c});
+    chart("hours",h,function(d){return "ساعت "+d.l},16);
+  }).catch(function(e){if(e!==0)$("err").textContent="اتصال به ورکر برقرار نشد."})}
+$("go").onclick=function(){KEY=$("key").value.trim();sessionStorage.setItem("cgk",KEY);$("err").textContent="";load()};
+$("key").onkeydown=function(e){if(e.key==="Enter")$("go").click()};
+$("ref").onclick=load;$("days").onchange=load;
+$("out").onclick=function(){sessionStorage.removeItem("cgk");location.reload()};
+if(KEY)load();
+</script>
+</body></html>
