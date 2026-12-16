@@ -5794,10 +5794,10 @@ Silent Hill 2 (Remake)|p
       return {
         games: postsData.filter(p => p.category === "games").length,
         intro: postsData.filter(p => p.category === "intro").length,
-        low: postsData.filter(p => p.tier === "low").length,
-        mid: postsData.filter(p => p.tier === "mid").length,
-        high: postsData.filter(p => p.tier === "high").length,
-        all: postsData.length
+        low: postsData.filter(p => p.category !== "intro" && p.tier === "low").length,
+        mid: postsData.filter(p => p.category !== "intro" && p.tier === "mid").length,
+        high: postsData.filter(p => p.category !== "intro" && p.tier === "high").length,
+        all: postsData.filter(p => p.category !== "intro").length
       };
     }
     function refreshDynamicTexts() {
@@ -5838,7 +5838,8 @@ Silent Hill 2 (Remake)|p
       const query = document.getElementById("siteSearchInput").value.trim().toLowerCase();
       return postsData.filter(post => {
         let catMatch;
-        if (activeCat === "all") catMatch = true;
+        if (post.category === "intro") catMatch = activeCat === "intro";
+        else if (activeCat === "all") catMatch = true;
         else if (activeCat === "games" || activeCat === "intro") catMatch = post.category === activeCat;
         else catMatch = post.tier === activeCat;
         if (!catMatch) return false;
@@ -5897,7 +5898,7 @@ Silent Hill 2 (Remake)|p
         else actionBtn = '<a class="btn-read-post" href="#/post/' + post.id + '">' + (post.appid ? dict.dl_btn : dict.read_more_btn) + "</a>";
 
         const drawerHTML = "";
-        const cover = post.appid ? imgTag(post.appid, "header", "cover-img", post.poster) : posterTag(post.poster || "chip", "cover-img");
+        const cover = post.appid && !INTRO_ART[post.id] ? imgTag(post.appid, "header", "cover-img", post.poster) : posterTag(post.poster || "chip", "cover-img");
 
         return '<article class="archive-card ' + (post.featured ? "featured-post" : "") + '">' +
           '<div class="card-top">' +
@@ -6087,7 +6088,12 @@ Silent Hill 2 (Remake)|p
       const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 215" preserveAspectRatio="xMidYMid slice">' + body + '</svg>';
       return "data:image/svg+xml;utf8," + encodeURIComponent(svg);
     }
+    /* posters for Game Intro posts */
+    const INTRO_ART = {"win7-online": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 450\" preserveAspectRatio=\"xMidYMid slice\"><rect x=\"0\" y=\"0\" width=\"800\" height=\"450\" fill=\"#0d2b45\" /><circle cx=\"600\" cy=\"120\" r=\"190\" fill=\"#12395c\" /><rect x=\"250\" y=\"90\" width=\"300\" height=\"200\" fill=\"#d9d2bd\" rx=\"18\"/><rect x=\"272\" y=\"110\" width=\"256\" height=\"152\" fill=\"#06121c\" rx=\"8\"/><path d=\"M360 150l80 38-80 38z\" fill=\"#3ee6a0\" /><rect x=\"370\" y=\"290\" width=\"60\" height=\"30\" fill=\"#b8b09a\" /><rect x=\"310\" y=\"318\" width=\"180\" height=\"18\" fill=\"#d9d2bd\" rx=\"8\"/><path d=\"M590 150q50 40 0 80\" fill=\"none\" stroke=\"#ffc857\" stroke-width=\"10\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M596 122q70 68 0 136\" fill=\"none\" stroke=\"#ffc857\" stroke-width=\"10\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M602 94q90 96 0 192\" fill=\"none\" stroke=\"#ffc857\" stroke-width=\"10\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>", "post-4": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 450\" preserveAspectRatio=\"xMidYMid slice\"><rect x=\"0\" y=\"0\" width=\"800\" height=\"450\" fill=\"#101a3a\" /><path d=\"M400 30L720 225 400 420 80 225z\" fill=\"#1d3566\" /><path d=\"M150 225H650M150 225L400 75 650 225M150 225L400 375 650 225\" fill=\"none\" stroke=\"#9fd8ff\" stroke-width=\"12\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"150\" cy=\"225\" r=\"38\" fill=\"#3ee6a0\" /><circle cx=\"650\" cy=\"225\" r=\"38\" fill=\"#ff5d73\" /><path d=\"M400 225l0 -60\" fill=\"none\" stroke=\"#fff\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M400 225l0 60\" fill=\"none\" stroke=\"#fff\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M400 225l52 30\" fill=\"none\" stroke=\"#fff\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M400 225l-52 30\" fill=\"none\" stroke=\"#fff\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M400 225l52 -30\" fill=\"none\" stroke=\"#fff\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M400 225l-52 -30\" fill=\"none\" stroke=\"#fff\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>", "post-6": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 450\" preserveAspectRatio=\"xMidYMid slice\"><rect x=\"0\" y=\"0\" width=\"800\" height=\"450\" fill=\"#2a1454\" /><rect x=\"150\" y=\"60\" width=\"500\" height=\"320\" fill=\"#f4f0ff\" rx=\"22\"/><rect x=\"170\" y=\"110\" width=\"460\" height=\"250\" fill=\"#190c36\" rx=\"10\"/><circle cx=\"185\" cy=\"86\" r=\"9\" fill=\"#ff5d73\" /><circle cx=\"215\" cy=\"86\" r=\"9\" fill=\"#ffc857\" /><circle cx=\"245\" cy=\"86\" r=\"9\" fill=\"#3ee6a0\" /><rect x=\"230\" y=\"290\" width=\"48\" height=\"48\" fill=\"#3ee6a0\" rx=\"8\"/><rect x=\"280\" y=\"290\" width=\"48\" height=\"48\" fill=\"#3ee6a0\" rx=\"8\"/><rect x=\"330\" y=\"290\" width=\"48\" height=\"48\" fill=\"#3ee6a0\" rx=\"8\"/><rect x=\"330\" y=\"240\" width=\"48\" height=\"48\" fill=\"#3ee6a0\" rx=\"8\"/><rect x=\"480\" y=\"150\" width=\"48\" height=\"48\" fill=\"#ff5d73\" rx=\"8\"/><rect x=\"530\" y=\"150\" width=\"48\" height=\"48\" fill=\"#ff5d73\" rx=\"8\"/><rect x=\"530\" y=\"200\" width=\"48\" height=\"48\" fill=\"#ff5d73\" rx=\"8\"/><rect x=\"480\" y=\"290\" width=\"48\" height=\"48\" fill=\"#ffc857\" rx=\"8\"/></svg>", "post-8": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 450\" preserveAspectRatio=\"xMidYMid slice\"><rect x=\"0\" y=\"0\" width=\"800\" height=\"450\" fill=\"#1b1f4b\" /><circle cx=\"620\" cy=\"110\" r=\"62\" fill=\"#ffe8a3\" /><circle cx=\"90\" cy=\"60\" r=\"4\" fill=\"#fff\" /><circle cx=\"190\" cy=\"120\" r=\"4\" fill=\"#fff\" /><circle cx=\"300\" cy=\"50\" r=\"4\" fill=\"#fff\" /><circle cx=\"470\" cy=\"90\" r=\"4\" fill=\"#fff\" /><circle cx=\"740\" cy=\"220\" r=\"4\" fill=\"#fff\" /><circle cx=\"60\" cy=\"200\" r=\"4\" fill=\"#fff\" /><path d=\"M0 450V340Q200 260 400 320T800 300V450z\" fill=\"#2f6b4f\" /><path d=\"M270 320V170h20v20h25v-20h20v20h25v80h80v-80h25v-20h20v20h25v-20h20v150z\" fill=\"#0b0d24\" /><path d=\"M380 320v-40q20-30 40 0v40z\" fill=\"#ffc857\" /><rect x=\"300\" y=\"215\" width=\"20\" height=\"30\" fill=\"#ffc857\" /><rect x=\"480\" y=\"215\" width=\"20\" height=\"30\" fill=\"#ffc857\" /></svg>", "post-10": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 450\" preserveAspectRatio=\"xMidYMid slice\"><rect x=\"0\" y=\"0\" width=\"800\" height=\"450\" fill=\"#07231b\" /><path d=\"M240 80v260M140 130h320\" fill=\"none\" stroke=\"#c9a44c\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M280 80v260M140 170h320\" fill=\"none\" stroke=\"#c9a44c\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M320 80v260M140 210h320\" fill=\"none\" stroke=\"#c9a44c\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M360 80v260M140 250h320\" fill=\"none\" stroke=\"#c9a44c\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M400 80v260M140 290h320\" fill=\"none\" stroke=\"#c9a44c\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"180\" y=\"100\" width=\"240\" height=\"220\" fill=\"#14171c\" rx=\"16\"/><circle cx=\"215\" cy=\"135\" r=\"10\" fill=\"#c9a44c\" /><rect x=\"245\" y=\"165\" width=\"110\" height=\"90\" fill=\"#2b313b\" rx=\"8\"/><rect x=\"520\" y=\"260\" width=\"55\" height=\"80\" fill=\"#3ee6a0\" rx=\"8\"/><rect x=\"595\" y=\"190\" width=\"55\" height=\"150\" fill=\"#ffc857\" rx=\"8\"/><rect x=\"670\" y=\"110\" width=\"55\" height=\"230\" fill=\"#ff5d73\" rx=\"8\"/></svg>"};
+    postsData.forEach(p => { if (INTRO_ART[p.id]) p.poster = p.id; });
+
     function posterTag(kind, cls) {
+      if (INTRO_ART[kind]) return '<img class="' + (cls || "") + '" style="object-fit:contain;object-position:center 35%;background:' + INTRO_ART[kind].match(/fill="(#\w+)"/)[1] + '" src="data:image/svg+xml;utf8,' + encodeURIComponent(INTRO_ART[kind].replace('0 0 800 450', '70 0 660 450')) + '" alt="" loading="lazy">';
       return '<img class="' + (cls || "") + '" src="' + posterSVG(kind) + '" alt="" loading="lazy">';
     }
     function esc(s) { return String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
@@ -6266,7 +6272,7 @@ Silent Hill 2 (Remake)|p
       const title = fa ? p.title_fa : p.title_en;
       document.title = (fa ? p.title_fa : p.title_en).slice(0, 70) + " | CORDAL GAMING";
       const tierBadge = p.tier ? '<span class="tier-badge tier-' + p.tier + '">' + TIER_ICON[p.tier] + " " + TIER[currentLang][p.tier] + "</span>" : "";
-      const hero = p.appid ? imgTag(p.appid, "hero", "", p.poster || "chip") : posterTag(p.poster || "chip", "");
+      const hero = p.appid && !INTRO_ART[p.id] ? imgTag(p.appid, "hero", "", p.poster || "chip") : posterTag(p.poster || "chip", "");
       let body = "";
       if (p.hasFullDetails) body = getFullDetailsHTML(p.id);
       else {
